@@ -1,0 +1,30 @@
+<div class="card">
+  <h2>{{ editando ? 'Editar' : 'Nuevo' }} Producto</h2>
+
+  <form #f="ngForm" (ngSubmit)="guardar()">
+    <label>Nombre</label>
+    <input name="nombre" [(ngModel)]="modelo.nombre" required />
+
+    <label>Descripción</label>
+    <textarea name="descripcion" [(ngModel)]="modelo.descripcion" rows="2"></textarea>
+
+    <label>Precio (S/)</label>
+    <input name="precio" type="number" step="0.01" [(ngModel)]="modelo.precio" required />
+
+    <label>Stock</label>
+    <input name="stock" type="number" [(ngModel)]="modelo.stock" required />
+
+    <label>Categoría</label>
+    <select name="categoriaId" [(ngModel)]="modelo.categoriaId" required>
+      <option value="">Seleccione...</option>
+      @for (c of categorias; track c.id) {
+        <option [value]="c.id">{{ c.nombre }}</option>
+      }
+    </select>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">{{ editando ? 'Actualizar' : 'Crear' }}</button>
+      <a routerLink="/productos" class="btn" style="background:#ccc">Cancelar</a>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,31 @@
+<div class="card">
+  <div class="header-actions">
+    <h2>Categorías</h2>
+    <a routerLink="/categorias/nueva" class="btn btn-primary">Nueva Categoría</a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (cat of categorias; track cat.id) {
+        <tr>
+          <td>{{ cat.id }}</td>
+          <td>{{ cat.nombre }}</td>
+          <td>{{ cat.descripcion }}</td>
+          <td>
+            <a [routerLink]="['/categorias/editar', cat.id]" class="btn btn-warning">Editar</a>
+            &nbsp;
+            <button class="btn btn-danger" (click)="eliminar(cat.id)">Eliminar</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

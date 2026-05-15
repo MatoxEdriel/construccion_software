@@ -1,0 +1,16 @@
+<div class="card">
+  <h2>{{ editando ? 'Editar' : 'Nueva' }} Categoría</h2>
+
+  <form #f="ngForm" (ngSubmit)="guardar()">
+    <label>Nombre</label>
+    <input name="nombre" [(ngModel)]="modelo.nombre" required />
+
+    <label>Descripción</label>
+    <textarea name="descripcion" [(ngModel)]="modelo.descripcion" rows="3"></textarea>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">{{ editando ? 'Actualizar' : 'Crear' }}</button>
+      <a routerLink="/categorias" class="btn" style="background:#ccc">Cancelar</a>
+    </div>
+  </form>
+</div>

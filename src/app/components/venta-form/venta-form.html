@@ -1,0 +1,60 @@
+<div class="card">
+  <h2>Nueva Venta</h2>
+
+  <form #f="ngForm" (ngSubmit)="guardar()">
+    <label>Cliente</label>
+    <input name="cliente" [(ngModel)]="cliente" required />
+
+    <h3 style="margin-top:1.5rem">Agregar Productos</h3>
+
+    <label>Producto</label>
+    <select name="producto" [(ngModel)]="productoSeleccionado">
+      <option value="0">Seleccione...</option>
+      @for (p of productosDisponibles; track p.id) {
+        <option [value]="p.id">{{ p.nombre }} - S/ {{ p.precio }} (stock: {{ p.stock }})</option>
+      }
+    </select>
+
+    <label>Cantidad</label>
+    <input name="cantidad" type="number" [(ngModel)]="cantidad" min="1" />
+
+    <button type="button" class="btn btn-primary" style="margin-top:0.5rem" (click)="agregarDetalle()">Agregar</button>
+
+    @if (detalles.length > 0) {
+      <table style="margin-top:1rem">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (d of detalles; track d.productoId) {
+            <tr>
+              <td>{{ getProductoNombre(d.productoId) }}</td>
+              <td>S/ {{ d.precio }}</td>
+              <td>{{ d.cantidad }}</td>
+              <td>S/ {{ d.precio * d.cantidad }}</td>
+              <td><button type="button" class="btn btn-danger" (click)="quitarDetalle(d.productoId)">X</button></td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <th colspan="3">Total</th>
+            <th>S/ {{ total }}</th>
+            <th></th>
+          </tr>
+        </tfoot>
+      </table>
+    }
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Registrar Venta</button>
+      <a routerLink="/ventas" class="btn" style="background:#ccc">Cancelar</a>
+    </div>
+  </form>
+</div>

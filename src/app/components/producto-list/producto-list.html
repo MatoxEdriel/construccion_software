@@ -1,0 +1,35 @@
+<div class="card">
+  <div class="header-actions">
+    <h2>Productos</h2>
+    <a routerLink="/productos/nuevo" class="btn btn-primary">Nuevo Producto</a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Categoría</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of productos; track p.id) {
+        <tr>
+          <td>{{ p.id }}</td>
+          <td>{{ p.nombre }}</td>
+          <td>S/ {{ p.precio }}</td>
+          <td>{{ p.stock }}</td>
+          <td>{{ getCategoriaNombre(p.categoriaId) }}</td>
+          <td>
+            <a [routerLink]="['/productos/editar', p.id]" class="btn btn-warning">Editar</a>
+            &nbsp;
+            <button class="btn btn-danger" (click)="eliminar(p.id)">Eliminar</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
